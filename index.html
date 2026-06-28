@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple & Sketchy Pricing Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden checkbox for the pure CSS billing toggle -->
+  <input type="checkbox" id="billing-toggle" class="billing-checkbox">
+
+  <div class="page-wrapper">
+    <header class="header">
+      <h1 class="header-title">Simple, transparent pricing</h1>
+      <p class="header-subtitle">Choose the perfect plan for your creative projects. No hidden fees.</p>
+      
+      <!-- Billing Toggle Control -->
+      <div class="toggle-container">
+        <span class="toggle-label toggle-label-monthly">Monthly</span>
+        <label for="billing-toggle" class="toggle-switch">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label toggle-label-yearly">
+          Yearly 
+          <span class="discount-badge">Save ~20%</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="pricing-container">
+      <!-- Pricing Grid -->
+      <div class="pricing-grid">
+        
+        <!-- CARD 1: Basic -->
+        <article class="pricing-card basic-card">
+          <div class="card-header">
+            <h2 class="plan-name">Basic</h2>
+            
+            <div class="price-container">
+              <!-- Monthly Price -->
+              <div class="price-group price-monthly">
+                <span class="currency">$</span>
+                <span class="amount">9</span>
+                <span class="period">/mo</span>
+              </div>
+              <!-- Yearly Price -->
+              <div class="price-group price-yearly">
+                <span class="currency">$</span>
+                <span class="amount">90</span>
+                <span class="period">/yr</span>
+              </div>
+            </div>
+            
+            <p class="plan-description">Essential features to get started.</p>
+          </div>
+
+          <!-- Hand-drawn Divider -->
+          <div class="divider-wrapper">
+            <svg class="sketchy-divider" viewBox="0 0 100 6" preserveAspectRatio="none">
+              <path d="M0,3 Q25,1 50,4 T100,3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card-body">
+            <ul class="features-list">
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">1 user</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">5 projects</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">10 GB storage</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Email support</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Basic reports</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-footer">
+            <button class="cta-button secondary-btn">Choose Basic</button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Pro (Featured) -->
+        <article class="pricing-card pro-card featured">
+          <!-- Most Popular Badge -->
+          <div class="badge-wrapper">
+            <span class="popular-badge">Most popular</span>
+          </div>
+
+          <div class="card-header">
+            <h2 class="plan-name">Pro</h2>
+            
+            <div class="price-container">
+              <!-- Monthly Price -->
+              <div class="price-group price-monthly highlight-color">
+                <span class="currency">$</span>
+                <span class="amount">19</span>
+                <span class="period">/mo</span>
+              </div>
+              <!-- Yearly Price -->
+              <div class="price-group price-yearly highlight-color">
+                <span class="currency">$</span>
+                <span class="amount">190</span>
+                <span class="period">/yr</span>
+              </div>
+            </div>
+            
+            <p class="plan-description">Advanced tools for growing teams.</p>
+          </div>
+
+          <!-- Hand-drawn Divider -->
+          <div class="divider-wrapper">
+            <svg class="sketchy-divider" viewBox="0 0 100 6" preserveAspectRatio="none">
+              <path d="M0,3 Q25,1 50,4 T100,3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card-body">
+            <ul class="features-list">
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">5 users</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">50 projects</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">100 GB storage</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Priority support</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Advanced reports</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-footer">
+            <button class="cta-button primary-btn">Choose Pro</button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Business -->
+        <article class="pricing-card business-card">
+          <div class="card-header">
+            <h2 class="plan-name">Business</h2>
+            
+            <div class="price-container">
+              <!-- Monthly Price -->
+              <div class="price-group price-monthly">
+                <span class="currency">$</span>
+                <span class="amount">49</span>
+                <span class="period">/mo</span>
+              </div>
+              <!-- Yearly Price -->
+              <div class="price-group price-yearly">
+                <span class="currency">$</span>
+                <span class="amount">490</span>
+                <span class="period">/yr</span>
+              </div>
+            </div>
+            
+            <p class="plan-description">Complete solution for large organizations.</p>
+          </div>
+
+          <!-- Hand-drawn Divider -->
+          <div class="divider-wrapper">
+            <svg class="sketchy-divider" viewBox="0 0 100 6" preserveAspectRatio="none">
+              <path d="M0,3 Q25,1 50,4 T100,3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="card-body">
+            <ul class="features-list">
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Unlimited users</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Unlimited projects</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">1 TB storage</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">24/7 support</span>
+              </li>
+              <li>
+                <span class="checkmark-wrapper">
+                  <svg class="checkmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 C 17.5 2, 22 6.5, 22 12 C 22 17.5, 17.5 22, 12 22 C 6.5 22, 2 17.5, 2 12 C 2 6.5, 6.2 2, 11.8 2.1" fill="none" stroke="currentColor" />
+                    <path d="M8.5 12.5 l2.5 2.5 l5 -5" fill="none" stroke="currentColor" />
+                  </svg>
+                </span>
+                <span class="feature-text">Custom reports</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-footer">
+            <button class="cta-button secondary-btn">Choose Business</button>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Created with CSS Box Model, Flexbox & Interaction States</p>
+    </footer>
+  </div>
+
+</body>
+</html>

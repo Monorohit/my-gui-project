@@ -1,0 +1,510 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --bg-page: #faf8f5;        /* Soft paper off-white */
+  --color-text: #1a1a1a;     /* Deep charcoal */
+  --color-text-light: #5a5a5a; /* Medium charcoal for secondary text */
+  --color-coral: #f05a3e;    /* Premium coral-orange */
+  --color-coral-hover: #db4a2f; /* Darker coral for active/hover states */
+  --color-gray-btn: #eaeaea;  /* Light gray for secondary button */
+  --color-gray-btn-hover: #dcdcdc;
+  --border-color: #1a1a1a;   /* Thick sketchy border color */
+  --shadow-color: rgba(26, 26, 26, 0.08); /* Soft offset shadow */
+  --shadow-color-hover: rgba(26, 26, 26, 0.15);
+
+  /* Fonts */
+  --font-main: 'Outfit', sans-serif;
+  --font-handdrawn: 'Caveat', cursive;
+
+  /* Borders & Shadows */
+  --border-width: 2.5px;
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   BASE & RESET STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-page);
+  color: var(--color-text);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.header-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE BILLING TOGGLE (PURE CSS HACK)
+   ========================================================================== */
+/* Hidden checkbox */
+.billing-checkbox {
+  display: none;
+}
+
+.toggle-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 0.5rem 1.25rem;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 30px 25px 35px 28px / 28px 32px 25px 30px; /* Sketchy shape */
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.toggle-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px var(--border-color);
+}
+
+.toggle-label {
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-smooth);
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: 20px 24px 22px 20px / 22px 20px 24px 22px;
+  transition: var(--transition-smooth);
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--border-color);
+  border-radius: 50% 45% 48% 52% / 48% 52% 45% 50%; /* Sketchy roundness */
+  transition: var(--transition-bounce);
+}
+
+/* Checkbox toggle states */
+.billing-checkbox:checked + .page-wrapper .toggle-slider {
+  background-color: var(--color-coral);
+}
+
+.billing-checkbox:checked + .page-wrapper .toggle-slider::before {
+  transform: translateX(22px);
+  background-color: #ffffff;
+}
+
+/* Color highlighting based on active state */
+.billing-checkbox:checked + .page-wrapper .toggle-label-yearly {
+  color: var(--color-coral);
+}
+
+.billing-checkbox:not(:checked) + .page-wrapper .toggle-label-monthly {
+  color: var(--color-text);
+}
+
+.billing-checkbox:checked + .page-wrapper .toggle-label-monthly {
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.billing-checkbox:not(:checked) + .page-wrapper .toggle-label-yearly {
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* Hand-written discount badge */
+.discount-badge {
+  font-family: var(--font-handdrawn);
+  font-size: 1.25rem;
+  color: var(--color-coral);
+  margin-left: 0.25rem;
+  display: inline-block;
+  transform: rotate(-3deg);
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   PRICING CONTAINER & GRID
+   ========================================================================== */
+.pricing-container {
+  width: 100%;
+}
+
+.pricing-grid {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PRICING CARD COMPONENT
+   ========================================================================== */
+.pricing-card {
+  position: relative;
+  background-color: #ffffff;
+  border: var(--border-width) solid var(--border-color);
+  padding: 2.5rem 2rem 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 320px;
+  max-width: 375px;
+  transition: var(--transition-bounce);
+}
+
+/* Individual organic border shapes for the hand-drawn feeling */
+.basic-card {
+  border-radius: 28px 24px 30px 25px / 25px 28px 24px 30px;
+}
+
+.pro-card {
+  border-radius: 25px 30px 24px 28px / 28px 25px 30px 24px;
+}
+
+.business-card {
+  border-radius: 30px 26px 28px 24px / 24px 30px 26px 28px;
+}
+
+/* Highlight / Featured Card Styling */
+.pricing-card.featured {
+  box-shadow: 8px 8px 0px var(--shadow-color);
+}
+
+/* Hover States: Lift, tilt, and add/enhance shadow */
+.pricing-card:hover {
+  box-shadow: 8px 8px 0px var(--border-color);
+}
+
+.basic-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+}
+
+.pro-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 10px 10px 0px var(--border-color);
+}
+
+.business-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+}
+
+/* ==========================================================================
+   CARD HEADER Elements
+   ========================================================================== */
+.card-header {
+  text-align: center;
+}
+
+.plan-name {
+  font-size: 1.625rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* Dynamic price switcher */
+.price-container {
+  height: 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-group {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.currency {
+  font-size: 1.75rem;
+  font-weight: 700;
+  align-self: flex-start;
+  margin-right: 0.125rem;
+  margin-top: 0.5rem;
+}
+
+.amount {
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.period {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-left: 0.25rem;
+}
+
+.highlight-color {
+  color: var(--color-coral);
+}
+
+.highlight-color .period {
+  color: var(--color-text); /* /mo remains dark in mockup */
+}
+
+.plan-description {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0 0.5rem;
+}
+
+/* ==========================================================================
+   DIVER ELEMENTS
+   ========================================================================== */
+.divider-wrapper {
+  margin: 1.25rem -2rem; /* Pull out to match mockup edge-to-edge line */
+  overflow: hidden;
+  color: var(--border-color);
+  opacity: 0.9;
+}
+
+.sketchy-divider {
+  width: 100%;
+  height: 6px;
+  display: block;
+}
+
+/* ==========================================================================
+   CARD BODY & FEATURE LIST
+   ========================================================================== */
+.card-body {
+  flex: 1; /* Pushes the button to the bottom of the card */
+  margin-bottom: 2rem;
+}
+
+.features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.checkmark-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--border-color);
+}
+
+.checkmark-icon {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.5;
+  stroke: var(--border-color);
+  transition: var(--transition-bounce);
+}
+
+/* Interactive checkmark bounce on card hover */
+.pricing-card:hover .checkmark-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.feature-text {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   CARD FOOTER & CTA BUTTONS
+   ========================================================================== */
+.card-footer {
+  margin-top: auto;
+}
+
+.cta-button {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: var(--border-width) solid var(--border-color);
+  transition: var(--transition-bounce);
+  user-select: none;
+}
+
+/* Secondary Button (Basic, Business) */
+.secondary-btn {
+  background-color: var(--color-gray-btn);
+  color: var(--color-text);
+  border-radius: 12px 14px 10px 12px / 14px 12px 10px 14px;
+}
+
+.secondary-btn:hover {
+  background-color: var(--color-gray-btn-hover);
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+.secondary-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px var(--border-color);
+}
+
+/* Primary Button (Pro) */
+.primary-btn {
+  background-color: var(--color-coral);
+  color: #ffffff;
+  border-radius: 14px 10px 12px 14px / 12px 14px 10px 12px;
+}
+
+.primary-btn:hover {
+  background-color: var(--color-coral-hover);
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px var(--border-color);
+}
+
+/* ==========================================================================
+   FEATURED BADGE (MOST POPULAR)
+   ========================================================================== */
+.badge-wrapper {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.popular-badge {
+  background-color: var(--color-coral);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 8px 10px 6px 12px / 10px 8px 12px 6px;
+  box-shadow: 2px 2px 0px var(--border-color);
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.footer {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIVE DESIGN
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .pricing-grid {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .pricing-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  
+  .pricing-card {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  /* On stacked layouts, Pro card doesn't need to stand out as much layout-wise, but badge remains */
+  .pricing-card.featured {
+    box-shadow: 6px 6px 0px var(--shadow-color);
+  }
+}
